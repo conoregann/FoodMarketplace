@@ -1,0 +1,8 @@
+# Ignore compiled Java class files
+*.class
+
+# Ignore package directories created by the compiler
+marketplace/
+
+# Ignore IDE-specific files (optional but good practice)
+.vscode/
