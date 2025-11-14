@@ -21,19 +21,19 @@ The system features:
 
 The project is organized using a standard Java package structure:
 
-FoodMarketplace/
-├── src/
-│ └── marketplace/
-│ ├── SellerServer.java // Main server application
-│ ├── BuyerHandler.java // Server thread for handling a single buyer
-│ ├── Marketplace.java // Shared object for managing market state
-│ ├── BuyerClient.java // Main client application
-│ ├── ServerListener.java // Client thread for listening to server messages
-│ └── Config.java // Utility for loading configuration
-├── marketplace/ // Directory for compiled .class files
-│ └── ...
-├── config.properties // Configuration file (port, host, etc.)
-└── README.md // This file
+FoodMarketplace/  
+├── src/  
+│ └── marketplace/  
+│ ├── SellerServer.java // Main server application  
+│ ├── BuyerHandler.java // Server thread for handling a single buyer  
+│ ├── Marketplace.java // Shared object for managing market state  
+│ ├── BuyerClient.java // Main client application  
+│ ├── ServerListener.java // Client thread for listening to server messages  
+│ └── Config.java // Utility for loading configuration  
+├── marketplace/ // Directory for compiled .class files  
+│ └── ...  
+├── config.properties // Configuration file (port, host, etc.)  
+└── README.md // This file  
 
 ---
 
@@ -65,8 +65,8 @@ For each buyer you wish to simulate, open a new, separate terminal. From the roo
 java -cp . marketplace.BuyerClient
 ```
 
-A new client will connect to the server. You can now interact with the marketplace using the following commands in the client terminal:
+A new client will connect to the server. You can now interact with the marketplace using the following commands in the client terminal:  
 
-list: Shows the currently available item and stock.
-buy <quantity>: Attempts to buy the specified quantity of the current item (e.g., buy 2).
-quit: Disconnects from the server.
+list: Shows the currently available item and stock.  
+buy <quantity>: Attempts to buy the specified quantity of the current item (e.g., buy 2).  
+quit: Disconnects from the server.  
