@@ -47,20 +47,23 @@ Open a terminal in the root `FoodMarketplace` directory and run the following co
 
 ```bash
 javac -d . src/marketplace/*.java
-
+```
 This will create a marketplace directory in the root containing the compiled .class files.
 
 #### Step 2: Run the Seller Server
 In a new terminal, from the root FoodMarketplace directory, start the server:
 
+```bash
 java -cp . marketplace.SellerServer
-
+```
 The server will start and begin listening for client connections on the port specified in config.properties.
 
 #### Step 3: Run the Buyer Clients
 For each buyer you wish to simulate, open a new, separate terminal. From the root FoodMarketplace directory, run the following command:
 
+```bash
 java -cp . marketplace.BuyerClient
+```
 
 A new client will connect to the server. You can now interact with the marketplace using the following commands in the client terminal:
 
