@@ -67,6 +67,6 @@ java -cp . marketplace.BuyerClient
 
 A new client will connect to the server. You can now interact with the marketplace using the following commands in the client terminal:  
 
-list: Shows the currently available item and stock.  
-buy <quantity>: Attempts to buy the specified quantity of the current item (e.g., buy 2).  
-quit: Disconnects from the server.  
+- list: Shows the currently available item and stock.  
+- buy <quantity>: Attempts to buy the specified quantity of the current item (e.g., buy 2).  
+- quit: Disconnects from the server.  
