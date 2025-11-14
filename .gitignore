@@ -2,7 +2,7 @@
 *.class
 
 # Ignore package directories created by the compiler
-marketplace/
+/marketplace/
 
 # Ignore IDE-specific files (optional but good practice)
 .vscode/
