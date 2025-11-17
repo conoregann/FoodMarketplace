@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Manages the shared state of the marketplace: the current item, its stock, and connected buyers.
- * This class uses synchronized methods to ensure thread-safe access to its data.
+ * This class uses synchronised methods to ensure thread-safe access to its data.
  */
 public class Marketplace {
 
@@ -27,7 +27,7 @@ public class Marketplace {
 
     /**
      * Adds a buyer's output stream to the list for notifications.
-     * Synchronized to prevent conflicts if multiple buyers join simultaneously.
+     * Synchronised to prevent conflicts if multiple buyers join simultaneously.
      */
     public synchronized void addBuyer(PrintWriter buyerOut) {
         connectedBuyers.add(buyerOut);
@@ -35,15 +35,15 @@ public class Marketplace {
 
     /**
      * Removes a buyer's output stream when they disconnect.
-     * Synchronized to prevent conflicts when broadcasting and removing simultaneously.
+     * Synchronised to prevent conflicts when broadcasting and removing simultaneously.
      */
     public synchronized void removeBuyer(PrintWriter buyerOut) {
         connectedBuyers.remove(buyerOut);
     }
 
     /**
-     * The core synchronized method for handling a purchase.
-     * 'synchronized' ensures that the check for stock and the update of stock
+     * The core synchronised method for handling a purchase.
+     * 'synchronised' ensures that the check for stock and the update of stock
      * happens as a single, atomic operation, preventing race conditions.
      * @param quantity The amount the buyer wishes to purchase.
      * @return true if the purchase was successful, false otherwise.
@@ -58,7 +58,7 @@ public class Marketplace {
 
     /**
      * Sets a new item for sale and notifies all buyers.
-     * Synchronized to ensure the item name and stock are updated together consistently.
+     * synchronised to ensure the item name and stock are updated together consistently.
      */
     public synchronized void setNewItemForSale(String item, int stock) {
         this.currentItem = item;
@@ -68,7 +68,7 @@ public class Marketplace {
 
     /**
      * Sends a message to all connected buyers.
-     * This method is called from within synchronized methods to ensure the data being
+     * This method is called from within synchronised methods to ensure the data being
      * broadcast is up-to-date.
      */
     public void broadcast(String message) {
@@ -83,7 +83,7 @@ public class Marketplace {
 
     /**
      * Gets a snapshot of the current item's status.
-     * Synchronized to ensure a consistent read of both item name and stock.
+     * Synchronised to ensure a consistent read of both item name and stock.
      */
     public synchronized String getCurrentItemStatus() {
         if ("None".equals(currentItem) || currentStock <= 0) {
@@ -93,14 +93,14 @@ public class Marketplace {
     }
     
     /**
-     * A synchronized getter for the current stock.
+     * A synchronised getter for the current stock.
      */
     public synchronized int getCurrentStock() {
         return currentStock;
     }
 
     /**
-     * A synchronized getter for the current item name. This is the new method.
+     * A synchronised getter for the current item name. This is the new method.
      * @return The name of the item currently for sale.
      */
     public synchronized String getCurrentItemName() {

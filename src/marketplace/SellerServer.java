@@ -22,7 +22,7 @@ public class SellerServer {
 
         // Create and start a background thread to manage the items being sold.
         Thread marketManager = new Thread(() -> {
-            List<String> itemsToSell = Arrays.asList("flower", "sugar", "potato", "oil");
+            List<String> itemsToSell = Arrays.asList("flour", "sugar", "potato", "oil");
             Random random = new Random();
 
             // This loop runs forever, cycling through items to sell.
