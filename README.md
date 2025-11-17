@@ -31,7 +31,7 @@ The project is organized using a standard Java package structure:
             * ServerListener.java
             * Config.java
     * **marketplace/**
-        * config.properties
+    * config.properties
     * README.md
     * .gitignore
 
