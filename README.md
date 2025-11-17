@@ -21,19 +21,19 @@ The system features:
 
 The project is organized using a standard Java package structure:
 
-FoodMarketplace/  
-├── src/  
-│ └── marketplace/  
-│ ├── SellerServer.java // Main server application  
-│ ├── BuyerHandler.java // Server thread for handling a single buyer  
-│ ├── Marketplace.java // Shared object for managing market state  
-│ ├── BuyerClient.java // Main client application  
-│ ├── ServerListener.java // Client thread for listening to server messages  
-│ └── Config.java // Utility for loading configuration  
-├── marketplace/ // Directory for compiled .class files  
-│ └── ...  
-├── config.properties // Configuration file (port, host, etc.)  
-└── README.md // This file  
+* **FoodMarketplace/**
+    * **src/**
+        * **marketplace/**
+            * SellerServer.java
+            * BuyerHandler.java
+            * Marketplace.java
+            * BuyerClient.java
+            * ServerListener.java
+            * Config.java
+    * **marketplace/**
+        * config.properties
+    * README.md
+    * .gitignore
 
 ---
 
