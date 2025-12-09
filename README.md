@@ -1,4 +1,4 @@
-# CMPU4021 - Distributed Systems Assignment
+# Distributed Systems
 ## Electronic Food Marketplace Simulator
 
 **Author:** Conor Egan  
