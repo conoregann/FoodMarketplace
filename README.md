@@ -2,7 +2,6 @@
 ## Electronic Food Marketplace Simulator
 
 **Author:** Conor Egan  
-**Student ID:** C22466756
 
 ---
 
