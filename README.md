@@ -1,71 +1,42 @@
-# Distributed Systems
-## Electronic Food Marketplace Simulator
+# Food Marketplace
 
-**Author:** Conor Egan  
+A Java client-server marketplace over TCP sockets, built for a Distributed Systems module. Several buyers connect to one seller and compete for the same limited stock.
 
----
+## How it works
 
-### 1. Project Overview
+- The seller offers one random item at a time (flour, sugar, potato or oil) with 5 to 10 kg in stock. It moves on when the item sells out or its time ends.
+- Each buyer gets its own server thread. Purchases use one synchronised method, so two buyers can't buy the same stock.
+- Every connected buyer is told when a new item goes on sale or sells out.
 
-This project is a Java-based simulation of an electronic food marketplace. It uses a multithreaded client-server architecture built with TCP sockets to allow multiple buyers to connect concurrently to a single seller and purchase items.
+| File in `src/marketplace` | Role |
+| --- | --- |
+| `SellerServer` | Accepts buyers and runs the sales cycle |
+| `BuyerHandler` | Serves one buyer on its own thread |
+| `Marketplace` | Shared stock, purchases and broadcasts |
+| `BuyerClient`, `ServerListener` | Buyer's terminal and incoming messages |
+| `Config` | Loads `config.properties` |
 
-The system features:
-- A thread-per-connection model on the server.
-- Synchronized, atomic access to shared resources (market inventory) to prevent race conditions.
-- A broadcast mechanism to notify all connected clients of market updates in real-time.
+## Run
 
----
+Requires JDK 11+. Run every command from the repository root so `config.properties` is found.
 
-### 2. Directory Structure
-
-The project is organized using a standard Java package structure:
-
-* **FoodMarketplace/**
-    * **src/**
-        * **marketplace/**
-            * SellerServer.java
-            * BuyerHandler.java
-            * Marketplace.java
-            * BuyerClient.java
-            * ServerListener.java
-            * Config.java
-    * **marketplace/**
-    * config.properties
-    * README.md
-    * .gitignore
-
----
-
-### 3. Compilation and Execution Instructions
-
-#### Prerequisites
-- Java Development Kit (JDK) 11 or later.
-
-#### Step 1: Compile the Code
-Open a terminal in the root `FoodMarketplace` directory and run the following command to compile all source files:
-
-```bash
-javac -d . src/marketplace/*.java
-```
-This will create a marketplace directory in the root containing the compiled .class files.
-
-#### Step 2: Run the Seller Server
-In a new terminal, from the root FoodMarketplace directory, start the server:
-
-```bash
-java -cp . marketplace.SellerServer
-```
-The server will start and begin listening for client connections on the port specified in config.properties.
-
-#### Step 3: Run the Buyer Clients
-For each buyer you wish to simulate, open a new, separate terminal. From the root FoodMarketplace directory, run the following command:
-
-```bash
-java -cp . marketplace.BuyerClient
+```sh
+javac -d out src/marketplace/*.java
+java -cp out marketplace.SellerServer
 ```
 
-A new client will connect to the server. You can now interact with the marketplace using the following commands in the client terminal:  
+Start each buyer in its own terminal:
 
-- list: Shows the currently available item and stock.  
-- buy <quantity>: Attempts to buy the specified quantity of the current item (e.g., buy 2).  
-- quit: Disconnects from the server.  
+```sh
+java -cp out marketplace.BuyerClient
+```
+
+| Command | Effect |
+| --- | --- |
+| `list` | Show the current item and stock |
+| `buy 2` | Try to buy 2 kg |
+| `quit` | Disconnect |
+
+Change the host, port or sale length in `config.properties`. The default port is 7896.
+
+[Security](SECURITY.md) · [MIT licence](LICENSE)
