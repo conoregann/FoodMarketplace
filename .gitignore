@@ -6,3 +6,9 @@
 
 # Ignore IDE-specific files (optional but good practice)
 .vscode/
+
+# macOS
+.DS_Store
+
+# Compiled output
+/out/
